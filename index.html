@@ -509,7 +509,7 @@ var ATELIER = {
   // comme les potions de Skyrim (mineure, puis sans qualificatif) : « majeur » est gardé pour un futur rang III.
   rangs: [
     { rang: 1, titre: "Rang I · Enchantements mineurs" },
-    { rang: 2, titre: "Rang II · Enchantements intermédiaires" }
+    { rang: 2, titre: "Rang II · Enchantements normaux" }
   ],
   liste: [
     { rang: 1, nom: "Fortifiant de magie mineur", effet: "+20 Magie", prix: 900 },
@@ -696,11 +696,14 @@ function pageEnchantements() {
   if (ATELIER.remarque) intro.appendChild(element("p", "remarque", ATELIER.remarque));
   contenu.appendChild(intro);
   contenu.appendChild(svgUse("filet", "filet"));
+  // Un bloc par rang, séparés par le filet décoratif (pas de titre).
   var rangs = ATELIER.rangs || [];
+  var premier = true;
   rangs.forEach(function (r) {
     var duRang = liste.filter(function (e) { return e.rang === r.rang; });
     if (!duRang.length) return;
-    contenu.appendChild(element("h2", "titre-resultats", r.titre));
+    if (!premier) { var f = svgUse("filet", "filet"); f.style.marginTop = "28px"; contenu.appendChild(f); }
+    premier = false;
     contenu.appendChild(grilleEnchantements(duRang));
   });
   var sansRang = liste.filter(function (e) { return !rangs.some(function (r) { return r.rang === e.rang; }); });
