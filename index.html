@@ -505,21 +505,27 @@ var ATELIER = {
     "Aelindor Valarion, enchanteur, propose ses services au bazar. Apportez votre pièce d'équipement, ou choisissez-en une parmi nos articles : il y fixe l'enchantement de votre choix.",
     "Le prix indiqué est celui de l'enchantement seul, gemme spirituelle comprise."
   ],
+  // Deux rangs, comme dans le jeu (I et II). Au rang II, le nom n'a pas de qualificatif,
+  // comme les potions de Skyrim (mineure, puis sans qualificatif) : « majeur » est gardé pour un futur rang III.
+  rangs: [
+    { rang: 1, titre: "Rang I · Enchantements mineurs" },
+    { rang: 2, titre: "Rang II · Enchantements intermédiaires" }
+  ],
   liste: [
-    { nom: "Fortifiant de magie mineur", effet: "+20 Magie", prix: 900 },
-    { nom: "Fortifiant de magie majeur", effet: "+30 Magie", prix: 1800 },
-    { nom: "Fortifiant de vigueur mineur", effet: "+20 Vigueur", prix: 900 },
-    { nom: "Fortifiant de vigueur majeur", effet: "+30 Vigueur", prix: 1800 },
-    { nom: "Régénération de magie mineure", effet: "La magie se régénère 40 % plus vite", prix: 900 },
-    { nom: "Régénération de magie majeure", effet: "La magie se régénère 60 % plus vite", prix: 1800 },
-    { nom: "Régénération de vigueur mineure", effet: "La vigueur se régénère 20 % plus vite", prix: 900 },
-    { nom: "Régénération de vigueur majeure", effet: "La vigueur se régénère 30 % plus vite", prix: 1800 },
-    { nom: "Régénération de santé mineure", effet: "La santé se régénère 10 % plus vite", prix: 900 },
-    { nom: "Régénération de santé majeure", effet: "La santé se régénère 20 % plus vite", prix: 1800 },
-    { nom: "Fortifiant de charge mineur", effet: "+25 Charge", prix: 900 },
-    { nom: "Fortifiant de charge majeur", effet: "+30 Charge", prix: 1800 },
-    { nom: "Respiration aquatique", effet: "Permet de respirer sous l'eau tant que porté", prix: 1800 },
-    { nom: "Piège à âmes (armes)", effet: "Piège l'âme de la victime pendant 3 s à l'impact", prix: 1800 }
+    { rang: 1, nom: "Fortifiant de magie mineur", effet: "+20 Magie", prix: 900 },
+    { rang: 1, nom: "Fortifiant de vigueur mineur", effet: "+20 Vigueur", prix: 900 },
+    { rang: 1, nom: "Régénération de magie mineure", effet: "La magie se régénère 40 % plus vite", prix: 900 },
+    { rang: 1, nom: "Régénération de vigueur mineure", effet: "La vigueur se régénère 20 % plus vite", prix: 900 },
+    { rang: 1, nom: "Régénération de santé mineure", effet: "La santé se régénère 10 % plus vite", prix: 900 },
+    { rang: 1, nom: "Fortifiant de charge mineur", effet: "+25 Charge", prix: 900 },
+    { rang: 2, nom: "Fortifiant de magie", effet: "+30 Magie", prix: 1800 },
+    { rang: 2, nom: "Fortifiant de vigueur", effet: "+30 Vigueur", prix: 1800 },
+    { rang: 2, nom: "Régénération de magie", effet: "La magie se régénère 60 % plus vite", prix: 1800 },
+    { rang: 2, nom: "Régénération de vigueur", effet: "La vigueur se régénère 30 % plus vite", prix: 1800 },
+    { rang: 2, nom: "Régénération de santé", effet: "La santé se régénère 20 % plus vite", prix: 1800 },
+    { rang: 2, nom: "Fortifiant de charge", effet: "+30 Charge", prix: 1800 },
+    { rang: 2, nom: "Respiration aquatique", effet: "Permet de respirer sous l'eau tant que porté", prix: 1800 },
+    { rang: 2, nom: "Piège à âmes (armes)", effet: "Piège l'âme de la victime pendant 3 s à l'impact", prix: 1800 }
   ],
   remarque: "Armures et vêtements ; armes pour le Piège à âmes seulement. Les bijoux ne peuvent pas être enchantés pour le moment."
 };
@@ -690,7 +696,15 @@ function pageEnchantements() {
   if (ATELIER.remarque) intro.appendChild(element("p", "remarque", ATELIER.remarque));
   contenu.appendChild(intro);
   contenu.appendChild(svgUse("filet", "filet"));
-  contenu.appendChild(grilleEnchantements(liste));
+  var rangs = ATELIER.rangs || [];
+  rangs.forEach(function (r) {
+    var duRang = liste.filter(function (e) { return e.rang === r.rang; });
+    if (!duRang.length) return;
+    contenu.appendChild(element("h2", "titre-resultats", r.titre));
+    contenu.appendChild(grilleEnchantements(duRang));
+  });
+  var sansRang = liste.filter(function (e) { return !rangs.some(function (r) { return r.rang === e.rang; }); });
+  if (sansRang.length) contenu.appendChild(grilleEnchantements(sansRang));
 }
 
 function blocAtelier() {
