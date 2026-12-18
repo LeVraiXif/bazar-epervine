@@ -239,6 +239,12 @@ h2 {
 
 .intro-atelier { max-width: 40em; margin: 0 auto 30px; text-align: center; font-size: 1.05rem; }
 .intro-atelier p { margin: 0 0 10px; }
+.paiement-gemmes { max-width: 34em; margin: 0 auto 30px; padding: 18px 22px; background: var(--parchemin-clair); border: 1px solid var(--trait); border-radius: 6px; text-align: center; }
+.paiement-gemmes h2 { font-family: Metamorphous, serif; font-size: 1.15rem; margin: 0 0 10px; color: var(--violet-fonce); }
+.paiement-gemmes ul { list-style: none; padding: 0; margin: 0 0 10px; }
+.paiement-gemmes li { margin: 4px 0; }
+.paiement-gemmes li strong { font-family: Metamorphous, serif; font-weight: 400; color: var(--enchant); }
+.paiement-gemmes p { margin: 0; font-size: .95rem; color: var(--encre-douce); font-style: italic; }
 .intro-atelier .remarque { font-size: .95rem; color: var(--encre-douce); font-style: italic; }
 .enchantements { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 12px; }
 .enchantement {
@@ -527,6 +533,16 @@ var ATELIER = {
     { rang: 2, nom: "Respiration aquatique", effet: "Permet de respirer sous l'eau tant que porté", prix: 1800 },
     { rang: 2, nom: "Piège à âmes (armes)", effet: "Piège l'âme de la victime pendant 3 s à l'impact", prix: 1800 }
   ],
+  // Paiement possible en gemmes spirituelles pleines, au lieu des septims.
+  // Hors d'Épervine : même nombre de gemmes, plus un supplément en septims.
+  gemmes: {
+    titre: "Payer en gemmes spirituelles",
+    tarifs: [
+      { rang: 1, quantite: 80 },
+      { rang: 2, quantite: 160 }
+    ],
+    supplementHorsEpervine: 100
+  },
   remarque: "Armures et vêtements ; armes pour le Piège à âmes seulement. Les bijoux ne peuvent pas être enchantés pour le moment."
 };
 
@@ -695,6 +711,7 @@ function pageEnchantements() {
   ATELIER.paragraphes.forEach(function (p) { intro.appendChild(element("p", "", p)); });
   if (ATELIER.remarque) intro.appendChild(element("p", "remarque", ATELIER.remarque));
   contenu.appendChild(intro);
+  if (ATELIER.gemmes) contenu.appendChild(blocGemmes(ATELIER.gemmes));
   contenu.appendChild(svgUse("filet", "filet"));
   // Un bloc par rang (titre sans « Rang »), séparés par le filet décoratif.
   var rangs = ATELIER.rangs || [];
@@ -709,6 +726,23 @@ function pageEnchantements() {
   });
   var sansRang = liste.filter(function (e) { return !rangs.some(function (r) { return r.rang === e.rang; }); });
   if (sansRang.length) contenu.appendChild(grilleEnchantements(sansRang));
+}
+
+function blocGemmes(g) {
+  var bloc = element("section", "paiement-gemmes");
+  bloc.appendChild(element("h2", "", g.titre));
+  var ul = element("ul");
+  g.tarifs.forEach(function (t) {
+    var r = (ATELIER.rangs || []).filter(function (x) { return x.rang === t.rang; })[0];
+    var li = element("li", "", (r ? r.titre : "Enchantements") + " : ");
+    li.appendChild(element("strong", "", prixTexte(t.quantite) + " gemmes spirituelles pleines"));
+    ul.appendChild(li);
+  });
+  bloc.appendChild(ul);
+  if (g.supplementHorsEpervine) {
+    bloc.appendChild(element("p", "", "Pour les personnes qui ne font pas partie d'Épervine : les gemmes, plus " + prixTexte(g.supplementHorsEpervine) + " " + monnaie + "."));
+  }
+  return bloc;
 }
 
 function blocAtelier() {
