@@ -507,13 +507,21 @@ var ATELIER = {
   ],
   liste: [
     { nom: "Fortifiant de magie mineur", effet: "+20 Magie", prix: 900 },
+    { nom: "Fortifiant de magie majeur", effet: "+30 Magie", prix: 1800 },
     { nom: "Fortifiant de vigueur mineur", effet: "+20 Vigueur", prix: 900 },
+    { nom: "Fortifiant de vigueur majeur", effet: "+30 Vigueur", prix: 1800 },
     { nom: "Régénération de magie mineure", effet: "La magie se régénère 40 % plus vite", prix: 900 },
+    { nom: "Régénération de magie majeure", effet: "La magie se régénère 60 % plus vite", prix: 1800 },
     { nom: "Régénération de vigueur mineure", effet: "La vigueur se régénère 20 % plus vite", prix: 900 },
+    { nom: "Régénération de vigueur majeure", effet: "La vigueur se régénère 30 % plus vite", prix: 1800 },
     { nom: "Régénération de santé mineure", effet: "La santé se régénère 10 % plus vite", prix: 900 },
-    { nom: "Fortifiant de charge mineur", effet: "+25 Charge", prix: 900 }
+    { nom: "Régénération de santé majeure", effet: "La santé se régénère 20 % plus vite", prix: 1800 },
+    { nom: "Fortifiant de charge mineur", effet: "+25 Charge", prix: 900 },
+    { nom: "Fortifiant de charge majeur", effet: "+30 Charge", prix: 1800 },
+    { nom: "Respiration aquatique", effet: "Permet de respirer sous l'eau tant que porté", prix: 1800 },
+    { nom: "Piège à âmes (armes)", effet: "Piège l'âme de la victime pendant 3 s à l'impact", prix: 1800 }
   ],
-  remarque: "Armures et vêtements uniquement : les armes et les bijoux ne peuvent pas être enchantés pour le moment."
+  remarque: "Armures et vêtements ; armes pour le Piège à âmes seulement. Les bijoux ne peuvent pas être enchantés pour le moment."
 };
 
 var contenu = document.getElementById("contenu");
@@ -692,7 +700,7 @@ function blocAtelier() {
   lien.appendChild(svgUse("rune", "rune"));
   var texte = element("div");
   texte.appendChild(element("strong", "", "Atelier d'enchantement"));
-  texte.appendChild(element("span", "", pluriel(liste.length, "enchantement") + " pour vos armures et vêtements"));
+  texte.appendChild(element("span", "", pluriel(liste.length, "enchantement") + " pour vos armures, vêtements et armes"));
   lien.appendChild(texte);
   var tarif = tarifEnchantements();
   if (tarif) {
